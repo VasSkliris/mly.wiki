@@ -5,3 +5,4 @@
 **Functions of mly**
 
 * [Generators](https://github.com/VasSkliris/mly/wiki/Generators)
+* [Validators]()
