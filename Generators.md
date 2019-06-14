@@ -1,0 +1,1 @@
+By importing mly.generators functions you can generate datasets for you neural netwroks
