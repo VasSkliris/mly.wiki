@@ -1,0 +1,1 @@
+By importing mly.validators you have access to a variety of functions that help you assess your networks. You cannot have a successful network if you don't get it through a false alarm test and and accuracy test. Different problems have different demands on those scores.
