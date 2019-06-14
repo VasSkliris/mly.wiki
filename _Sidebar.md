@@ -1,2 +1,2 @@
 **mly wiki**
-* [Home]
+* [Home](https://github.com/VasSkliris/mly/wiki)
