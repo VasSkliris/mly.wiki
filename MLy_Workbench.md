@@ -24,8 +24,8 @@ This will create a file called **MLy_Workbench**. The structure of that file wil
   
 `injections` has all the injection files ready to used for generation of datasets. Injections are not provided with this package. For now it is up to the user to create them. For more information on how to do that go to  [Injections](https://github.com/VasSkliris/mly/wiki/Injections) page.  
 
+`ligo_data` includes real LIGO and Virgo data that you will use for generation of datasets or false alarm testing of the networks.  
 
-
- To create an injection go to the relative directory and create a file with a descriptive short name. Then
-`ligo_data` included real ligo data that you will use for generation of datases or false alarm testing of the networks.  
 `trainings` is a directory that will include the subdirectories of all the networks you create and train. It is suggested to the user to create different directory for each network.
+
+After you create **MLy_Workbench** you are ready to create your datasets, but first let's make sure you have [injections](https://github.com/VasSkliris/mly/wiki/Injections).
