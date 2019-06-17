@@ -40,3 +40,5 @@ Those functions will generate a `.mat` file that will be later used in the train
 * `lags`: This argument goes together with `noise_file` and defaults to 1 (witch means no shifts). It is the amount of time-shifts we are going to use for the generation. Time-shifts are combinations of different instantiations of noise from different gps times. This helps us to create even more realistic test samples for our networks.
 
 
+So far we have two functions that generate whatever we might need for the networks training. Although those functions are limited by the size of `noise_file` we use. What if we want to create many big datasets? What if we don't have enough big `noise_file`s to do that? For more about that go to page [Generating Datasets XL](https://github.com/VasSkliris/mly/wiki/Generating-Datasets-XL).
+
