@@ -20,6 +20,9 @@ The two core generator functions are two:
 
    This function creates a dataset with just noise. The only parameter in this case is the noise_type. So it will be `'optimal'`,`'real'` or `'sudo_real'`. The other three are the same as before. The length in seconds of the only noise signal, the sample frequency and the size of the dataset, which is how many only noise signals do we want our dataset to have.
 
+
+
+
 Let us see an example. If I want to generate a dataset with ringdown bursts of SNR=30, on optimal noise, from an injection file `ringdown_00`, with sample frequency 2048, length 2 seconds, that includes 10000 injections I will use the following command:
 
 * `data_generator_inj(['bursts/ringdown_00', 'optimal' , 30] ,2 ,2048 ,10000)`
@@ -29,6 +32,11 @@ If I want to create a set with optimal noise of the same characteristics I will 
 * `data_generator_noise('optimal',2 ,2048 ,10000)`
 
 
-Those functions will generate a `.mat` file that will be later used in the training. 
+Those functions will generate a `.mat` file that will be later used in the training. Moreover there are two more important arguments that those functions can get. 
+
+* `noise_file`: This argument is a list with two strings that indicate which noise segment the function is going to use in the case of type of noise being not `optimal`. For example assuming that the user has downloaded detector data in the `ligo_data` file and we want to use the fourth segment on 25th of August 2017, this is the entry for that value:  
+ `noise_file = ['20170825','SEG4_1187711176_22478s.txt']`
+
+* `lags`: This argument goes together with `noise_file` and defaults to 1 (witch means no shifts). It is the amount of time-shifts we are going to use for the generation. Time-shifts are combinations of different instantiations of noise from different gps times. This helps us to create even more realistic test samples for our networks.
 
 
