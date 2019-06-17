@@ -1,0 +1,5 @@
+Now that you have your injections at place you can create your first datasets. First I want to introduce the three modes of noise, or noise types that are implemented in the generators.  
+
+**Optimal** is noise that the spectrum is following the characteristic curve of every detector. This curve is a very simple smooth line. What that mode does is that loads that smooth curve in the frequency domain and adds gaussian perturbations to every frequency which makes it noisy in different ways each time. This mode is useful when you start playing with your networks because it has the same behaviour all the time. When you whiten this noise it will always give you back pure white noise. You can have no scientific results by using that noise for testing because it is not realistic.
+
+**Real** is pure band-passed noise from the detectors. To use that you have to have segments from the detectors in the `ligo_noise`. For more information about how to organise the detector noise segments see the [Detector noise](https://github.com/VasSkliris/mly/wikid/Detector_noise)
