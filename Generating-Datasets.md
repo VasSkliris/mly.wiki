@@ -5,14 +5,24 @@ Now that you have your injections at place you can create your first datasets. F
 
 **Real** is pure band-passed noise from the detectors. To use that you have to have segments from the detectors in the `ligo_noise`. For more information about how to organise the detector noise segments see the [Detector noise](https://github.com/VasSkliris/mly/wikid/Detector-noise-segments). Real noise is the only type of noise you can use so that you scientific results with your networks. Although you will soon see that the amount of data available are not enough for our needs. For that reason we use [time shifts](https://github.com/VasSkliris/mly/wiki/Time-shifts) (or lags).
 
-### Generator functions
-The two core generator functions are two:
-* `data_generator_inj(parameters ,length ,fs ,size , arg*)`
-* `data_generator_noise(noise_type,length ,fs ,size, arg*)`
-
-The
-
-
-
 
 **Sudo real** is a combination of optimal and real modes. To use that you have to have segments from the detectors in the `ligo_noise`. In this case the algorithm uses a real noise segment and calculates the PSD of the real noise. Based on that PSD it creates gaussian noise in the frequency domain and transforms it pack to the time domain. This way a real PSD can be used more that one time. This mode of noise is useful for creating bigger datasets with limited amount of real data. Again though you can have no scientific results by using that noise for testing because it is not realistic.
+
+
+### Generator functions
+The two core generator functions are two:
+* `data_generator_inj(parameters ,length ,fs ,size , arg*)` 
+ 
+   This function creates a dataset with a specific type of injection. The `parameters` is list with three elemntets: `[ source_file, noise_type ,SNR ]`, where the source file is the name of the file with the injections. For example if you need to make a dataset with CBCs that are in `MLy_Workbench/injections/cbc/cbc_00` your source_file must be a string with the path from injections directory and after: `'cbcs/cbc_00'`. The parameter `noise_type` will have to be one of the three modes of noise I introduced before. So it will be `'optimal'`,`'real'` or `'sudo_real'`. SNR will be a float with the combined SNR we want the injection to have. The other three inputs are the length in seconds of the injection, the sample frequency and the size of the dataset, which is how many injections do we want our dataset to have.
+
+
+* `data_generator_noise(noise_type,length ,fs ,size, arg*)`
+
+   This function creates a dataset with just noise. The only parameter in this case is the noise_type. So it will be `'optimal'`,`'real'` or `'sudo_real'`. The other three are the same as before. The length in seconds of the only noise signal, the sample frequency and the size of the dataset, which is how many only noise signals do we want our dataset to have.
+
+Let us see an example. If I want to generate a dataset with ringdown bursts on real noise from a file `ringdown_00` with sample frequency 2049, length 2 seconds, that includes 10000 injections I will use the following command.  `data_generator_inj(['bursts/ringdown_00', 'real' , 30] ,2 ,2048 ,10000)`
+
+
+Those functions will generate a `.mat` file that will be later used in the training. 
+
+
