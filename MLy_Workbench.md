@@ -6,7 +6,9 @@ CreateMLyWorkbench()
 This will create a file called **MLy_Workbench**. The structure of that file will be as shown bellow:
 
 **MLy_Workbench**
-   - datasets
+   - datasets -- burst
+              -- cbc
+              -- noise
    - injections
    - ligo_data
    - trainings
