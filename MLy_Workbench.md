@@ -17,4 +17,10 @@ This will create a file called **MLy_Workbench**. The structure of that file wil
   - bursts
   - cbcs
 - ligo_data
+  - 2048 (or any other sample frequency you want)
 - trainings
+
+`datasets` have all the datasets that you will use to train networks.  
+`injections` has all the injection files ready to used for generation of datasets.  
+`ligo_data` included real ligo data that you will use for generation of datases or false alarm testing of the networks.  
+`trainings` is a directory that will include the subdirectories of all the networks you create and train. It is suggested to the user to create different directory for each network.
