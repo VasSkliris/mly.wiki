@@ -20,7 +20,7 @@ The two core generator functions are two:
 
    This function creates a dataset with just noise. The only parameter in this case is the noise_type. So it will be `'optimal'`,`'real'` or `'sudo_real'`. The other three are the same as before. The length in seconds of the only noise signal, the sample frequency and the size of the dataset, which is how many only noise signals do we want our dataset to have.
 
-Let us see an example. If I want to generate a dataset with ringdown bursts on real noise from a file `ringdown_00` with sample frequency 2049, length 2 seconds, that includes 10000 injections I will use the following command.  `data_generator_inj(['bursts/ringdown_00', 'real' , 30] ,2 ,2048 ,10000)`
+Let us see an example. If I want to generate a dataset with ringdown bursts of SNR=30, on optimal noise from an injection file `ringdown_00` with sample frequency 2049, length 2 seconds, that includes 10000 injections I will use the following command: `data_generator_inj(['bursts/ringdown_00', 'optimal' , 30] ,2 ,2048 ,10000)`. If I want to create a set with optimal noise of the same characteristics I will use: `data_generator_noise('optimal',2 ,2048 ,10000).
 
 
 Those functions will generate a `.mat` file that will be later used in the training. 
