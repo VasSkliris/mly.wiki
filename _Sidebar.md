@@ -8,7 +8,6 @@
    * [Injections](https://github.com/VasSkliris/mly/wiki/Injections)
    * [Generating Datasets](https://github.com/VasSkliris/mly/wiki/Generating-Datasets)
 
-**Functions of mly**
+**Further material**
+   * [Generating Datasets XL](https://github.com/VasSkliris/mly/wiki/Generating-Datasets-XL)
 
-* [Generators](https://github.com/VasSkliris/mly/wiki/Generators)
-* [Validators](https://github.com/VasSkliris/mly/wiki/Validators)
