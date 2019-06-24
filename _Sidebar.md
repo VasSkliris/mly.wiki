@@ -7,7 +7,10 @@
 3. **Building the Datasets**
    * [Injections](https://github.com/VasSkliris/mly/wiki/Injections)
    * [Generating Datasets](https://github.com/VasSkliris/mly/wiki/Generating-Datasets)
-4. **Creating the Neural Network**
+4. **Building the Network**
+   * [Creating a network](https://github.com/VasSkliris/mly/wiki/Creating-a-network)
+
+
 
 
 **Further material**
