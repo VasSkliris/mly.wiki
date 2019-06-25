@@ -23,5 +23,29 @@ data_fusion(names
 
 Finally it returns two variables, one is the data and the other the labels. Those two variables can be the input of the training function as you will see below.
 
+### Training the model
 
-For now everything works for two labels (v0.0.20).
+During a training it is very important to save information about the performance of the network after every batch of training. Unfortunately Keras does not have an automatic way to save the history of the training in a model object. For that reason I made a function that does the training and also returns the history of that training.
+
+```python
+hist = train_model(model              
+               ,dataset         
+               ,epoch           
+               ,batch            
+               ,split           
+               ,classes=2          
+               ,save_model=False  
+               ,data_source_path= null_path+'/datasets/'
+               ,model_source_path= null_path+'/trainings/'):
+```
+In this function the model is trained in the background using the function ```model.fit(...)``` from Keras and returns a dictionary with the accuracy and loss of the validating and testing data. The parameters are:
+
+ * `model`: is the the model object or a path to an already existing model that `model_source_path` should indicate.
+ * `dataset`: is the a list object with two elements [ data, labels] witch can be provided from `data_fucion` function or it can be a path to an existing dataset that `data_source_path` should indicate.
+ * `epoch` : is the epochs to train as it is called in Keras `model.fit`.
+ * `batch` : is the batch size as it is called in Keras `model.fit`.
+ * `split` : is the proportion of the training and testing data to use during training as it is called in Keras `model.fit`.
+ * `classes`: is the number of classes used in the model.
+ * `save_mode`: is indicator to if you want to save the model. If you want to save it you should give this variable a name for the saved model.
+
+
