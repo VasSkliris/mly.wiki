@@ -120,7 +120,7 @@ history.append(
 
   
 save_history(histories = history
-             ,name = 'history_60_30'
+             ,name = 'history_final'
              ,save=True
              ,extendend=True)
  
