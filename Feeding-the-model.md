@@ -36,7 +36,7 @@ hist = train_model(model
                ,classes=2          
                ,save_model=False  
                ,data_source_path= null_path+'/datasets/'
-               ,model_source_path= null_path+'/trainings/'):
+               ,model_source_path= null_path+'/trainings/')
 ```
 In this function the model is trained in the background using the function ```model.fit(...)``` from Keras and returns a dictionary with the accuracy and loss of the validating and testing data. The parameters are:
 
@@ -54,10 +54,70 @@ Another utility function that might be needed is `save_history` witch takes the 
 save_history(histories
              ,name='name_of_history'
              ,save=False
-             ,extendend=True): 
+             ,extendend=True)
 ```
  * `histories`: is a list of dictionaries that are the outputs of `training_model` functions. 
  * `name` : is the name of the complete history files of the model.
  * `save` : is True if you want to save the dictionary `.pkl` file of the complete history.
  * `extended` : is True if you want to save the plot of the performance in `.png`.
 
+### Example training script
+Now that we have the main functions let's see an example of all of them.
+```python
+
+from mly.mlTools import *
+from mly.generators import data_fusion
+from mly.models import conv_model_1D
+
+
+
+CORE =     ['C','C','C','C','C','C','C','F','D','DR','D','DR']
+MAX_POOL = [  0,  0,  8,  0,  6,  0,  4, 0 ,  0,  0 ,  0,  0 ]
+FILTERS =  [128, 16, 16, 32, 32, 64, 64, 0 ,128, 0.5, 64, 0.5]
+K_SIZE =   [ 32,128, 64, 64, 32, 32, 32, 0 ,  0,  0 ,  0,  0 ]
+
+
+in_shape = (8192,3)
+lr = 0.0001
+
+
+
+PM=[CORE,MAX_POOL,FILTERS,K_SIZE]
+
+model = conv_model_1D(parameter_matrix = PM
+                    , INPUT_SHAPE = in_shape 
+                    , LR = lr
+                    , verbose=True)
+
+
+
+cbc_data   =[['cbc/cbc_real1/HLV_time_cbc_with_real_noise_SNR40_XM'],
+             ['cbc/cbc_real1/HLV_time_cbc_with_real_noise_SNR20_XM']]
+
+noise_data =[['noise/real/real1/HLV_time_real_noise_No1_XM'],
+             ['noise/real/real1/HLV_time_real_noise_No1_XM']]
+  
+historiy=[]
+   
+history.append(
+         train_model(
+               model = model                   # Model or already saved model from directory
+                      ,dataset = data_fusion([cbc_data[0],noise_data[0]],[500,500])              
+                      ,epoch = 10              # Epochs of training
+                      ,batch = 50              # Batch size of the training 
+                      ,split = 0.1             # Split ratio of TEST / TRAINING data
+                      ,save_model=False        # (optional) I you want to save the model, assign name
+                      ,data_source_path='/home/albert.einstein_/MLy_Workbench/datasets/'
+                      ,model_source_path='/home/albert.einstein_/MLy_Workbench/trainings/'))
+
+history.append(
+         train_model(model, data_fusion([cbc_data[1],noise_data[1]],[500,500]), 10, 50, 0.1, save_model=True))        
+
+  
+
+save_history(histories = history
+             ,name = 'history_60_30'
+             ,save=True
+             ,extendend=True)
+ 
+```
