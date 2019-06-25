@@ -125,3 +125,5 @@ save_history(histories = history
              ,extendend=True)
  
 ```
+
+After all this work you will have your model(s) created and saved in `.h5` files and ready for testing. Testing the other half part of having a useful neural network. For more information about that go to [False alarm test]() and [Accuracy Test]()
