@@ -19,4 +19,9 @@ data_fusion(names
  * `names`: The only mandatory input, witch has to be a list with the paths of the dataset files to be merged. The origin of the paths is the datasets directory (it can be changed by changing `data_source_file`). 
  * `sizes`: If this is `None` it will just merge the datasets. If not it has to be a list o integers representing the sizes you want from each dataset. In that case the length of that list has to be the same with `names`.
  * `save`: False if you don't want to save the merged datasets and True in the rare occasions where you might want to save it.
+
+
+Finally it returns two variables, one is the data and the other the labels.
+
+
 For now everything works for two labels (v0.0.20).
