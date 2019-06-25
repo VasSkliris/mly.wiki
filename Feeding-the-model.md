@@ -48,4 +48,16 @@ In this function the model is trained in the background using the function ```mo
  * `classes`: is the number of classes used in the model.
  * `save_mode`: is indicator to if you want to save the model. If you want to save it you should give this variable a name for the saved model.
 
+Another utility function that might be needed is `save_history` witch takes the history output of the trainings and presets it to the user to have a first idea about the performance of the model.
+
+```python
+save_history(histories
+             ,name='name_of_history'
+             ,save=False
+             ,extendend=True): 
+```
+ * `histories`: is a list of dictionaries that are the outputs of `training_model` functions. 
+ * `name` : is the name of the complete history files of the model.
+ * `save` : is True if you want to save the dictionary `.pkl` file of the complete history.
+ * `extended` : is True if you want to save the plot of the performance in `.png`.
 
