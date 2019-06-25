@@ -21,7 +21,7 @@ data_fusion(names
  * `save`: False if you don't want to save the merged datasets and True in the rare occasions where you might want to save it.
 
 
-Finally it returns two variables, one is the data and the other the labels.
+Finally it returns two variables, one is the data and the other the labels. Those two variables can be the input of the training function as you will see below.
 
 
 For now everything works for two labels (v0.0.20).
