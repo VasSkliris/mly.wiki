@@ -8,8 +8,8 @@
    * [Injections](https://github.com/VasSkliris/mly/wiki/Injections)
    * [Generating Datasets](https://github.com/VasSkliris/mly/wiki/Generating-Datasets)
 4. **Building the Network**
-   * [Creating a network](https://github.com/VasSkliris/mly/wiki/Creating-a-network)
-
+   * [Creating a model](https://github.com/VasSkliris/mly/wiki/Creating-a-model)
+   * [Feeding the model](https://github.com/VasSkliris/mly/wiki/Feeding-the-model)
 
 
 
