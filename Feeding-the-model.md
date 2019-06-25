@@ -97,7 +97,7 @@ cbc_data   =[['cbc/cbc_real1/HLV_time_cbc_with_real_noise_SNR40_XM'],
 noise_data =[['noise/real/real1/HLV_time_real_noise_No1_XM'],
              ['noise/real/real1/HLV_time_real_noise_No1_XM']]
   
-historiy=[]
+history=[]
    
 history.append(
          train_model(
@@ -111,10 +111,14 @@ history.append(
                       ,model_source_path='/home/albert.einstein_/MLy_Workbench/trainings/'))
 
 history.append(
-         train_model(model, data_fusion([cbc_data[1],noise_data[1]],[500,500]), 10, 50, 0.1, save_model=True))        
+         train_model(model
+                     , data_fusion([cbc_data[1],noise_data[1]],[500,500])
+                     , 10
+                     , 50
+                     , 0.1
+                     , save_model=True))        
 
   
-
 save_history(histories = history
              ,name = 'history_60_30'
              ,save=True
