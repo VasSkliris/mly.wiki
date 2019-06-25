@@ -39,8 +39,4 @@ my_model = conv_model_1D(parameter_matrix = PM
                          , LR = lr)
 ```
 
-No you are ready to train the model. Although the format of the input data has to be very specific for consistency. For that reason mly has more simplifying function that are compatible with the generators of the data. 
-
-[Previous](https://github.com/VasSkliris/mly/wiki/Feeding-the-model)
-
-          [Next](https://github.com/VasSkliris/mly/wiki/Feeding-the-model)
+No you are ready to train the model. Although the format of the input data has to be very specific for consistency. For that reason mly has more simplifying function that are compatible with the generators of the data. To learn about them go to [Feeding the model](https://github.com/VasSkliris/mly/wiki/Feeding-the-model) page.
