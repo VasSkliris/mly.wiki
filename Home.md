@@ -1,1 +1,1 @@
-   Machine learning is a very sensitive procedure where the simplest bias will make you think you hacked the universe. MLY project is a package designed for the use of machine learning on gravitational wave detections. 
+This package is made during the pursuit of applying machine learning for the detections of gravitational wave transients. 
