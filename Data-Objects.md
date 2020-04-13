@@ -105,3 +105,83 @@ To declare a dataSet object you can put dataPod objects in a list, then you can 
 
 ```
 
+
+
+
+### Generator Method
+
+This method puts together the generator functions of the older versions. It can be used to generate any type of timeseries data in the detectors given that the injections exist. Then final set it is ready to be fed to a machine learning algorithm.
+
+To create a dataset you just use the following function:
+
+```python
+myset = DataSet.generator(<arguments> ... )
+```
+
+Using the right arguments will give you the right dataSet. Here I will describe the arguments and what are they for. For examples about different dataSets you can check <this page>.
+
+* **duration** : The duration of the individual data you want to generate. Note here that this is independent of the injection duration you might use. It is suggested to use multiples or fractions of 2 in seconds.
+
+* **fs** : Sample Frequency of the data. Using fs and duration you can determine the size of each data instance.
+
+* **size** : This is the size of the dataset. The amount of instances you want to generate. Suggested numbers are below 10000. If you want to generate a big amount of data you can check <this page> for better ways.
+
+* **detectors** : This is the detectors we want to include in this dataset. You can use the initials of all the detectors H,L,V,K,I and U where U is undefined. The amount of detectors you include will increase the depth of the data. Each detector will be a channel. They follow the same rules with DataPod.detectors
+* **injectionFolder** _(optional)_: If you want to use injections this is the path to the folder with the injections. Note here that the structure of the injection folder should follow the structure described in <the injections page>. If injectionFolder is set some of the following parameters will be not be optional anymore.
+
+* **labels** _(optional)_: The labels that you set will have. You cannot have different types of the same label, but you can have multiple labels. It is a dictionary as the DataPod.labels. If not defined it gets the value ```{'type':'UNDEFINED'}```. 
+
+* **backgroundType** _(optional)_: Background type refers to the [modes of noise](https://github.com/VasSkliris/mly/wiki/Generating-Datasets#modes-of-noise) (described in this link), that we use to create the detector background. If not specified, optimal will be selected. If not set to optimal, you will be asked to set a noise source file below.
+
+* **injectionSNR** _(optional)_: The combined SNR value for all detectors. I you set injectionSNR to a value different than zero, injectionFolder will have to be set too. If not specified it will be set to 0 and it will give back pure noise dataset.
+
+* **noiseSourceFile** _(optiona)_: If backgroundType is not optimal, you will have to use real data to generate your background. Those data have to be in the right file format as they described in <ligo noise page> .This argument is a list with two strings that indicate which noise segment the function is going to use in the case of type of noise being not optimal. For example assuming that the user has downloaded detector data in 
+a file named '20170825' indicating the day and we want to use the fourth segment on this day, the value of this argument ```noise_file = [<path to '20170825' > , <segment filename >]```.
+
+* **windowSize** _(optional)_: This is the window that encloses the injection the tis used to calculate the PSD of the background and use that for whitening. If not specified the default is 8 times the duration.
+
+* **timeSlides** _(optional)_: Time slides are used when we have real noise or sudo-real noise. We shift the detectors in respect to each other to create different combinations of noise when we have more than one detectors. The default is 1 which means no shifts.
+
+* **startingPoint** _(optional)_: This is the second from the beginning of a real noise segment that we start using the noise. Sometimes the beginning and the end of a segment have damping down oscillations and we want to avoid them. The default has the same value with windowSize.
+
+* **name** _(optional)_: A name to give to the dataset. It is used if we want to save the set.
+
+* **savePath** _(optional)_: To save the set we have to specify a destination directory. If you want to save it just specify a destination and it will use the name value as a filename. If the path is the current location use ```'./'```. If left unspecified, it will not save the dataset.  
+
+* **single** _(optional)_: Single indicates an option to use the injections as glitches. If set True, it will randomly select a detector and create only to that detector an injection with SNR equal to injectionSNR. All other detectors will be just noise. The default value is False
+
+* **injectionCrop** _(optional)_: When injections are generated they are not happening at the same spot all the time to avoid overfitting. If the injection duration is equal to the duration of the data we want to generate the shifting is impossible without cropping part of the injection. For that reason we give control to the user to decide what precent of the injection they want to crop. The value of injectionCrop goes from 0 to 1. 1 is not suggested of course. A value of 0.5 will crop up to 50% of the first parts of an injection. Note that if the injection is cropped the SNR will be calculated based on the cropped injection. The default value is 0.
+
+* **disposition** _(optional)_: Disposition is an argument that helps you taking control of how far away are the injection in each detectors relative to each other. When we have a real signal the sky position controls the delay times between detectors. We can manually change that if we want to trick a network or if we want to test coherency. Disposition takes numbers as values indicating a time within which all the injections will be. They will be distributed randomly within this time but with equal distance from each other. Disposition also takes a string value 'random' in case we want all the injections to be placed randomly in a different position for each detector. If it is not defined the default positioning applies. It is suggested to be used together with maxDuration argument.
+
+* **maxDuration** _(optional)_: This value is the maximum duration an injection can have from the injectionFolder. It is used only when disposition is active and prevents the generator from cropping signals. If not specified it is set equal to duration.
+
+* **differentSignals _(optional)_: If you want to have different injections to each detectors you set this to True. Default is False.
+
+
+
+
+
+
+    def generator(duration
+                   ,fs
+                   ,size
+                   ,detectors
+                   ,injectionFolder = None
+                   ,labels = None
+                   ,backgroundType = None
+                   ,injectionSNR = None
+                   ,noiseSourceFile = None  
+                   ,windowSize = None #(32)            
+                   ,timeSlides = None #(1)
+                   ,startingPoint= None #(32)
+                   ,name = None
+                   ,savePath = None
+                   ,single = False  # Making single detector injections as glitch
+                   ,injectionCrop = 0  # Allows to crop part of the injection when you move the injection arroud, 0 is no 1 is maximum means 100% cropping allowed. The cropping will be a random displacement from zero to parto of duration
+                
+                   ,disposition=None
+                   ,maxDuration=None
+                   ,differentSignals=False   # In case we want to put different injection to every detector.
+                   ,extras=None):
+```
