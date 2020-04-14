@@ -1,5 +1,9 @@
-One of the core goals of this package is to organise data into datasets that are going to train or test an ML algorithm. The building block of these datasets is called **DataPod**.
+# Data Objects
 
+One of the core goals of this package is to organise data into datasets that are going to train or test an ML algorithm. The building block of these datasets is called **DataPod**. Many DataPod objects put together create a **DataSet** object that is fed to a network. Here we go through their attributes and methods and most importantly the generator method of the DataSets.
+
+---
+---
 # DataPod
 
 DataPod is an object to concentrate all the information of a data.
@@ -42,10 +46,14 @@ All dataPod objects can perform all the basic numerical operations. Adding a num
 
    * ```filename``` is the full path of the dataSet file.
 
-* ```plot()```
+* ```plot(type_=None)```
 
    This method returns a plot of the data colour coded based on the detectors.
 
+   * ```type_``` is an option you have if you want to plot one of the "extras" that the pod might have. These are 'psd' and 'correlation'. If not specified it will plot the strain.
+
+---
+---
 
 # DataSet
 
@@ -105,6 +113,26 @@ To declare a dataSet object you can put dataPod objects in a list, then you can 
 
 ```
 
+### Methods
+
+* ```unloadData(extras=None, shape=None)``` 
+
+   Returns the data of the dataset specified.
+
+   * ```extras``` is one of the extra options saved in the metadata of the pod. If they exist you can use their name as a string to unload them instead. 
+
+   * ```shape``` is the desired shape you want to unload the data. Only transposing is allowed at this state.
+
+* ```unloadLabels(*args, reshape=False)``` 
+
+   * ```*args``` can be any number of the key entries in the labels of datapods. If no arguments given it will return only the main label 'type'.
+
+   * ```reshape``` is used if wanted only in the case only one label is unloaded in the arguments. It makes an shape (,N) to be (1,N).
+
+
+
+
+
 
 
 
@@ -152,36 +180,28 @@ a file named '20170825' indicating the day and we want to use the fourth segment
 
 * **injectionCrop** _(optional)_: When injections are generated they are not happening at the same spot all the time to avoid overfitting. If the injection duration is equal to the duration of the data we want to generate the shifting is impossible without cropping part of the injection. For that reason we give control to the user to decide what precent of the injection they want to crop. The value of injectionCrop goes from 0 to 1. 1 is not suggested of course. A value of 0.5 will crop up to 50% of the first parts of an injection. Note that if the injection is cropped the SNR will be calculated based on the cropped injection. The default value is 0.
 
-* **disposition** _(optional)_: Disposition is an argument that helps you taking control of how far away are the injection in each detectors relative to each other. When we have a real signal the sky position controls the delay times between detectors. We can manually change that if we want to trick a network or if we want to test coherency. Disposition takes numbers as values indicating a time within which all the injections will be. They will be distributed randomly within this time but with equal distance from each other. Disposition also takes a string value 'random' in case we want all the injections to be placed randomly in a different position for each detector. If it is not defined the default positioning applies. It is suggested to be used together with maxDuration argument.
+* **disposition** _(optional)_: Disposition is an argument that helps you taking control of how far away are the injection in each detectors relative to each other. When we have a real signal the sky position controls the delay times between detectors. We can manually change that if we want to trick a network or if we want to test coherency. Disposition takes numbers as values indicating a time within which all the injections will be. They will be distributed randomly within this time but with equal distance from each other. Disposition also takes a string value 'random' in case we want all the injections to be placed randomly in a different position for each detector. If it is not defined the default positioning applies. It is suggested to be used together with maxDuration argument when set to 'random'.
 
-* **maxDuration** _(optional)_: This value is the maximum duration an injection can have from the injectionFolder. It is used only when disposition is active and prevents the generator from cropping signals. If not specified it is set equal to duration.
+* **maxDuration** _(optional)_: This value is the maximum duration an injection can have from the injectionFolder. It is used only when disposition is active and set to 'random'. It prevents the generator from cropping signals. If not specified it is set equal to duration.
 
-* **differentSignals _(optional)_: If you want to have different injections to each detectors you set this to True. Default is False.
+* **differentSignals** _(optional)_: If you want to have different injections to each detectors you set this to True. Default is False.
+
+* **extras** _(optional)_: Extras are additional things to be generated for each data instance. They are saved in the DataPod.metadata dictionary. At this time you can choose any amount of three options: 
+
+   - **'psd'** : This will return also the PSD of each detector for each instance of data. The data will be an N rows numpy array where N is the number of detectors.
+
+   - **'snr'** : This will return a list of N numbers that will be the individual SNR values of each injection if present. N is the number of detectors again.
+
+   - **'correlation'** : This is the Pearson correlation for each pair of detectors. The detectors are shifted by the biggest distance two ground detectors can have, times the sample frequency. For fs = 1024 the shift will be -22, +22 giving a (k x 44) array where k are the number of possible combination of 2 out N.
+
+The options have to be given in a list form.
 
 
 
 
 
 
-    def generator(duration
-                   ,fs
-                   ,size
-                   ,detectors
-                   ,injectionFolder = None
-                   ,labels = None
-                   ,backgroundType = None
-                   ,injectionSNR = None
-                   ,noiseSourceFile = None  
-                   ,windowSize = None #(32)            
-                   ,timeSlides = None #(1)
-                   ,startingPoint= None #(32)
-                   ,name = None
-                   ,savePath = None
-                   ,single = False  # Making single detector injections as glitch
-                   ,injectionCrop = 0  # Allows to crop part of the injection when you move the injection arroud, 0 is no 1 is maximum means 100% cropping allowed. The cropping will be a random displacement from zero to parto of duration
-                
-                   ,disposition=None
-                   ,maxDuration=None
-                   ,differentSignals=False   # In case we want to put different injection to every detector.
-                   ,extras=None):
-```
+
+
+
+
